@@ -18,6 +18,10 @@ $FN_RECORDER    = "report-request-recorder"
 $FN_GENERATOR   = "report-generator"
 $FN_STOCK       = "report-stock-alert"
 $FN_MAIL        = "report-mailer"
+# Evaluacion 3: Lambda de logs (la invoca el consumer de logs de Kafka) y su tabla DynamoDB.
+# Las crea el workflow de GitHub Actions (deploy-lambdas.yml); 06-test-logs.ps1 las prueba.
+$FN_LOGGER      = "purchase-logger"
+$TABLE_LOGS     = "tcgstore-event-logs"
 
 # Quien soy: evita crear recursos en la cuenta equivocada
 $ACCOUNT_ID = aws sts get-caller-identity --query Account --output text

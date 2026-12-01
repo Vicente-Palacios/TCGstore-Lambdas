@@ -1,0 +1,9 @@
+{
+  "name": "tcgstore-purchase-logger",
+  "version": "1.0.0",
+  "description": "Lambda 5: guarda en DynamoDB cada evento del tópico de compras (lo invoca el consumer de logs)",
+  "main": "index.js",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "dependencies": {}
+}
