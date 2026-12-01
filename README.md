@@ -135,6 +135,35 @@ aws dynamodb scan --table-name tcgstore-event-logs --max-items 5 --query "Items[
 | Síntoma | Revisar |
 |---|---|
 | El workflow falla en "Configure AWS credentials" o con `ExpiredToken` | Actualizar los 3 secrets de AWS (nueva sesión del Learner Lab) |
+
+
+```powershell
+Start-Rama "TCGstore-Lambdas" "docs/defensa-eval3"
+$texto = @'
+
+
+## C. Evaluación 3 (compras con Kafka)
+
+
+| # | Demostración | Requisito que acredita | Evidencia |
+|---|---|---|---|
+| C1 | Diagrama C2 en el repo de la API (`docs/05-arquitectura-c2.md`) y C3 en el README de cada repo | Documentación C4 | diagramas |
+| C2 | Cliente → Carrito → **Confirmar compra** → "Mis compras" pasa de *Procesando* a *Completada* | Flujo de compra y listado en la UI | 📸 Mis compras |
+| C3 | Compra sobre US$10.000 → *Rechazada*, pago *rechazado*, inventario *devuelto* | Pago procesado en partes, con compensación | 📸 Mis compras |
+| C4 | Kafka UI (túnel SSH) → tópico `compras`: 2 particiones y mensajes `compra.creada`, `compra.stock-procesado`, `compra.pago-procesado` | Kafka y Kafka UI en EC2 | 📸 Overview y Messages |
+| C5 | Kafka UI → Consumers: `pagos-cobro`, `pagos-inventario` y `logs`, lag 0, STABLE | 2 consumers de pago y 1 de logs, cada uno con su grupo | 📸 Consumers |
+| C6 | DynamoDB → `tcgstore-event-logs` → un registro por evento | Lambda conectada a DynamoDB que guarda logs | 📸 elementos |
+| C7 | Supabase: `SELECT … FROM orders` | Compras guardadas en la BD SQL | 📸 resultado |
+| C8 | GitHub Actions en verde en TCGstore-Kafka y TCGstore-Lambdas | CI/CD de consumers y Lambdas | 📸 Actions |
+| C9 | Pull requests integrados en cada repo | Trabajo en equipo con ramas | 📸 Pull requests |
+
+
+Antes de presentar: Start Lab → reactivar los triggers SQS en CloudShell → revisar que Supabase no esté pausado.
+'@
+[IO.File]::AppendAllText((Resolve-Path "docs\DEFENSA.md").Path, $texto, (New-Object Text.UTF8Encoding $false))
+Publicar "TCGstore-Lambdas" "docs/defensa-eval3" "docs: checklist de defensa de la Evaluacion 3"
+```
+
 | "La Lambda report-… no existe" | Crear las de informes una vez con `02-deploy-lambdas.ps1` |
 | No llega nada a una cola | Filtro, `type`, suscripción y política de la cola |
 | La cola recibe pero la Lambda no se ejecuta | Trigger SQS habilitado (`aws lambda list-event-source-mappings`) |
